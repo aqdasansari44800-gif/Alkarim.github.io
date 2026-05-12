@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Karim Restaurant — Meerut</title>
+<meta name="description" content="Al Karim Restaurant — Authentic Mughlai & North Indian Cuisine. Near Ghanta Ghar, Railway Road, Meerut. Open daily until midnight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dark: #8a6f2e;
+  --cream: #f7f0e3;
+  --cream-dark: #ede0c4;
+  --bg: #0b0805;
+  --bg2: #130e08;
+  --bg3: #1a1208;
+  --text: #f0e6cc;
+  --muted: rgba(240,230,204,0.55);
+  --border: rgba(201,168,76,0.18);
+  --border-hover: rgba(201,168,76,0.5);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s linear, width 0.2s, height 0.2s, opacity 0.2s;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000; opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: linear-gradient(to bottom, rgba(11,8,5,0.95), transparent);
+  transition: background 0.4s;
+}
+nav.scrolled { background: rgba(11,8,5,0.97); border-bottom: 1px solid var(--border); }
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-phone {
+  font-size: 11px; letter-spacing: 1.5px;
+  color: var(--gold); text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 8px 18px; border-radius: 2px;
+  transition: all 0.3s;
+}
+.nav-phone:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--gold); transition: all 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; inset: 0;
+  background: rgba(11,8,5,0.98);
+  z-index: 490; flex-direction: column;
+  align-items: center; justify-content: center; gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cinzel', serif; font-size: 22px;
+  color: var(--gold); text-decoration: none; letter-spacing: 3px;
+}
+.mobile-close {
+  position: absolute; top: 24px; right: 32px;
+  font-size: 28px; color: var(--gold); cursor: pointer;
+  background: none; border: none;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  position: relative; overflow: hidden;
+  padding: 120px 24px 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 60%, #2a1800 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, #1a0e00 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, #1a0e00 0%, transparent 60%),
+    #0b0805;
+}
+
+.hero-rings { position: absolute; inset: 0; pointer-events: none; }
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.07);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ring-pulse 5s ease-in-out infinite;
+}
+.ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 520px; height: 520px; animation-delay: 0.7s; }
+.ring:nth-child(3) { width: 760px; height: 760px; animation-delay: 1.4s; }
+.ring:nth-child(4) { width: 1020px; height: 1020px; animation-delay: 2.1s; }
+.ring:nth-child(5) { width: 1300px; height: 1300px; animation-delay: 2.8s; }
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.hero-ornament {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+  animation: fadeUp 1s ease both;
+}
+.orn-line { width: 50px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+.orn-line.r { background: linear-gradient(to left, transparent, var(--gold)); }
+.orn-diamond {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  animation: diamond-glow 2s ease-in-out infinite;
+}
+@keyframes diamond-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+  50% { box-shadow: 0 0 12px 4px rgba(201,168,76,0.4); }
+}
+
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 5px;
+  color: var(--gold); text-transform: uppercase;
+  animation: fadeUp 1s 0.1s ease both;
+  opacity: 0;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 10vw, 110px);
+  font-weight: 600; line-height: 0.95;
+  color: var(--cream);
+  margin: 16px 0;
+  animation: fadeUp 1s 0.2s ease both;
+  opacity: 0;
+  text-shadow: 0 0 80px rgba(201,168,76,0.2);
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+  display: block; font-weight: 400;
+}
+.hero-tagline {
+  font-size: 13px; letter-spacing: 2px;
+  color: var(--muted); text-transform: uppercase;
+  animation: fadeUp 1s 0.3s ease both;
+  opacity: 0; margin-bottom: 48px;
+}
+
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center;
+  animation: fadeUp 1s 0.4s ease both;
+  opacity: 0; margin-bottom: 48px;
+}
+.pill {
+  padding: 7px 18px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  font-size: 11px; letter-spacing: 1.5px;
+  color: var(--muted); text-transform: uppercase;
+  transition: all 0.3s;
+}
+.pill:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+.hero-stats {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+  animation: fadeUp 1s 0.5s ease both;
+  opacity: 0; margin-bottom: 40px;
+}
+.h-stat {
+  padding: 18px 32px; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.h-stat:last-child { border-right: none; }
+.h-stat .val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 600; color: var(--gold);
+  display: block;
+}
+.h-stat .lbl {
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--muted); text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.hero-cta {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 1s 0.6s ease both;
+  opacity: 0;
+}
+.btn-gold {
+  padding: 15px 36px;
+  background: var(--gold); color: var(--bg);
+  border: none; border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.4s;
+}
+.btn-gold:hover::before { left: 100%; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.35); }
+
+.btn-ghost {
+  padding: 15px 36px;
+  background: transparent; color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.45); border-radius: 2px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-2px); }
+
+.scroll-indicator {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeUp 1s 1s ease both; opacity: 0;
+}
+.scroll-line-anim {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-grow 1.8s ease-in-out infinite;
+}
+@keyframes scroll-grow {
+  0% { height: 20px; opacity: 0.3; }
+  50% { height: 56px; opacity: 1; }
+  100% { height: 20px; opacity: 0.3; }
+}
+.scroll-indicator span {
+  font-size: 9px; letter-spacing: 3px;
+  color: rgba(201,168,76,0.4); text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION SHARED ─── */
+section { padding: 100px 24px; position: relative; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-label {
+  font-size: 10px; letter-spacing: 4px;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 12px; display: block;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 600; color: var(--cream);
+  line-height: 1.1; margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-desc {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.8; max-width: 520px; margin: 0 auto;
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+  display: flex; align-items: center; gap: 16px;
+  justify-content: center; margin: 0 auto 16px;
+}
+.div-line { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+.div-line.r { background: linear-gradient(to left, transparent, var(--gold)); }
+.div-star { color: var(--gold); font-size: 12px; }
+
+/* ─── ABOUT ─── */
+.about-section { background: var(--bg2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border);
+  overflow: hidden; border-radius: 4px;
+}
+.about-cell {
+  padding: 44px 32px; text-align: center;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  transition: background 0.4s;
+}
+.about-cell:last-child { border-right: none; }
+.about-cell:hover { background: rgba(201,168,76,0.05); }
+.about-icon { font-size: 36px; margin-bottom: 18px; display: block; }
+.about-cell h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--gold); margin-bottom: 10px;
+}
+.about-cell p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ─── MENU ─── */
+.menu-section { background: var(--bg); }
+.menu-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; margin-bottom: 48px;
+}
+.tab-btn {
+  padding: 9px 22px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; border-radius: 2px;
+  transition: all 0.3s;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gold); color: var(--bg);
+  border-color: var(--gold);
+}
+.menu-category { display: none; }
+.menu-category.active { display: block; }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+}
+.menu-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 20px 24px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+  gap: 16px;
+}
+.menu-item:hover { background: rgba(201,168,76,0.06); }
+.item-info { flex: 1; }
+.item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-weight: 600;
+  color: var(--cream); margin-bottom: 4px;
+}
+.item-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+.item-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 600;
+  color: var(--gold); white-space: nowrap;
+  flex-shrink: 0;
+}
+.item-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.12);
+  color: var(--gold);
+  font-size: 9px; letter-spacing: 1.5px;
+  padding: 2px 8px; border-radius: 20px;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+
+/* ─── COUNTER ─── */
+.counter-section {
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.counter-grid {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 0;
+}
+.counter-cell {
+  padding: 56px 52px; text-align: center;
+  border-right: 1px solid var(--border);
+  min-width: 180px;
+}
+.counter-cell:last-child { border-right: none; }
+.counter-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 62px; font-weight: 600;
+  color: var(--gold); line-height: 1;
+  display: block;
+}
+.counter-lbl {
+  font-size: 9px; letter-spacing: 3px;
+  color: var(--muted); text-transform: uppercase;
+  margin-top: 8px; display: block;
+}
+
+/* ─── SPECIALS ─── */
+.specials-section { background: var(--bg2); }
+.specials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.special-card {
+  border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+  background: var(--bg);
+  transition: all 0.35s;
+  position: relative;
+}
+.special-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.special-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.45); }
+.special-card:hover::before { transform: scaleX(1); }
+.special-emoji {
+  height: 120px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px;
+  background: radial-gradient(circle at center, rgba(201,168,76,0.1), transparent 70%);
+}
+.special-body { padding: 22px 22px 26px; }
+.special-tag {
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 8px; display: block;
+}
+.special-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--cream); margin-bottom: 8px;
+}
+.special-desc { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+.special-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.special-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: var(--gold);
+}
+
+/* ─── VISIT ─── */
+.visit-section { background: var(--bg); }
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.visit-card {
+  border: 1px solid var(--border);
+  padding: 36px 28px; text-align: center;
+  border-radius: 4px;
+  transition: all 0.3s;
+  background: var(--bg2);
+}
+.visit-card:hover { border-color: rgba(201,168,76,0.45); background: rgba(201,168,76,0.04); }
+.visit-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+.visit-card h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 2.5px;
+  color: var(--gold); margin-bottom: 12px;
+}
+.visit-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.visit-card a { color: var(--gold); text-decoration: none; }
+.visit-card a:hover { text-decoration: underline; }
+
+/* ─── CUISINE BANNER ─── */
+.cuisine-banner {
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 20px 0;
+}
+.cuisine-track {
+  display: flex; gap: 48px;
+  animation: marquee 18s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+.cuisine-track span {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 4px;
+  color: var(--muted); text-transform: uppercase;
+}
+.cuisine-track .dot { color: var(--gold); font-size: 16px; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── MAP ─── */
+.map-section { background: var(--bg2); padding-bottom: 0; }
+.map-embed {
+  margin-top: 48px;
+  border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+  height: 380px;
+}
+.map-embed iframe { width: 100%; height: 100%; border: none; filter: invert(90%) hue-rotate(180deg) brightness(0.8) contrast(1.1); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #070503;
+  border-top: 1px solid var(--border);
+  padding: 60px 24px 32px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--gold); letter-spacing: 4px;
+  margin-bottom: 6px;
+}
+.footer-sub {
+  font-size: 10px; letter-spacing: 3px;
+  color: var(--muted); text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.footer-links {
+  display: flex; gap: 32px; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 32px;
+}
+.footer-links a {
+  font-size: 10px; letter-spacing: 2px;
+  color: var(--muted); text-decoration: none;
+  text-transform: uppercase; transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-divider {
+  width: 60px; height: 1px;
+  background: var(--border); margin: 24px auto;
+}
+.footer-bottom {
+  font-size: 11px; color: rgba(240,230,204,0.25);
+  letter-spacing: 1px;
+}
+
+/* ─── FLOATING CALL BTN ─── */
+.float-call {
+  position: fixed; bottom: 28px; right: 28px;
+  z-index: 400;
+  width: 56px; height: 56px;
+  background: var(--gold);
+  border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 8px 28px rgba(201,168,76,0.4);
+  animation: float-bounce 3s ease-in-out infinite;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.float-call:hover { transform: scale(1.1) translateY(-4px); box-shadow: 0 14px 40px rgba(201,168,76,0.55); }
+@keyframes float-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-call svg { width: 24px; height: 24px; fill: var(--bg); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-links, .nav-phone { display: none; }
+  .hamburger { display: flex; }
+
+  .hero h1 { font-size: clamp(44px, 13vw, 72px); }
+  .hero-stats { flex-direction: column; gap: 0; border: none; }
+  .h-stat { border-right: none; border-bottom: 1px solid var(--border); }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-cell { border-right: none; border-bottom: 1px solid var(--border); }
+
+  .counter-grid { flex-direction: column; }
+  .counter-cell { border-right: none; border-bottom: 1px solid var(--border); padding: 36px 24px; }
+  .counter-cell:last-child { border-bottom: none; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+  section { padding: 70px 16px; }
+
+  .visit-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .visit-grid { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .btn-gold, .btn-ghost { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- FLOATING CALL -->
+<a class="float-call" href="tel:07947129302" aria-label="Call us">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.47 11.47 0 00.57 3.58 1 1 0 01-.24 1.01z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Al Karim</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="nav-phone" href="tel:07947129302">📞 079 4712 9302</a>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#menu" onclick="document.getElementById('mobileMenu').classList.remove('open')">Menu</a>
+  <a href="#specials" onclick="document.getElementById('mobileMenu').classList.remove('open')">Specials</a>
+  <a href="#visit" onclick="document.getElementById('mobileMenu').classList.remove('open')">Visit Us</a>
+  <a href="tel:07947129302">Call Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings">
+    <div class="ring"></div><div class="ring"></div>
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+
+  <div class="hero-ornament">
+    <div class="orn-line"></div>
+    <div class="orn-diamond"></div>
+    <div class="orn-line r"></div>
+  </div>
+
+  <p class="hero-eyebrow">Est. 1996 · Meerut's Finest · Since 28 Years</p>
+
+  <h1>Al Karim<br><em>Restaurant</em></h1>
+  <p class="hero-tagline">Authentic Mughlai & North Indian Cuisine · Ghantaghar, Meerut</p>
+
+  <div class="hero-pills">
+    <span class="pill">Mughlai</span>
+    <span class="pill">North Indian</span>
+    <span class="pill">Multicuisine</span>
+    <span class="pill">Pan Asian</span>
+    <span class="pill">Tandoor</span>
+  </div>
+
+  <div class="hero-stats">
+    <div class="h-stat">
+      <span class="val">4.0 ★</span>
+      <span class="lbl">Rating</span>
+    </div>
+    <div class="h-stat">
+      <span class="val">2,927</span>
+      <span class="lbl">Reviews</span>
+    </div>
+    <div class="h-stat">
+      <span class="val">₹450</span>
+      <span class="lbl">For Two</span>
+    </div>
+    <div class="h-stat">
+      <span class="val">28 Yrs</span>
+      <span class="lbl">Legacy</span>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn-gold" href="#menu">Explore Menu</a>
+    <a class="btn-ghost" href="#visit">Find Us</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line-anim"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- CUISINE MARQUEE -->
+<div class="cuisine-banner">
+  <div class="cuisine-track">
+    <span>Mughlai</span><span class="dot">✦</span>
+    <span>Tandoor</span><span class="dot">✦</span>
+    <span>North Indian</span><span class="dot">✦</span>
+    <span>Kebabs</span><span class="dot">✦</span>
+    <span>Biryani</span><span class="dot">✦</span>
+    <span>Korma</span><span class="dot">✦</span>
+    <span>Pan Asian</span><span class="dot">✦</span>
+    <span>Authentic</span><span class="dot">✦</span>
+    <span>Mughlai</span><span class="dot">✦</span>
+    <span>Tandoor</span><span class="dot">✦</span>
+    <span>North Indian</span><span class="dot">✦</span>
+    <span>Kebabs</span><span class="dot">✦</span>
+    <span>Biryani</span><span class="dot">✦</span>
+    <span>Korma</span><span class="dot">✦</span>
+    <span>Pan Asian</span><span class="dot">✦</span>
+    <span>Authentic</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line r"></div></div>
+      <span class="section-label">Our Heritage</span>
+      <h2 class="section-title">A Legacy of <em>Flavour</em></h2>
+      <p class="section-desc">For over 28 years, Al Karim has been Meerut's most beloved dining destination — a place where Mughlai tradition meets timeless hospitality. Every dish carries the soul of generations.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-cell">
+        <span class="about-icon">🔥</span>
+        <h3>Tandoor Mastery</h3>
+        <p>Our clay tandoor runs at peak heat all day, lending every naan, roti, and tikka its unforgettable char and smokiness.</p>
+      </div>
+      <div class="about-cell">
+        <span class="about-icon">🌿</span>
+        <h3>Fresh Ingredients</h3>
+        <p>Locally sourced vegetables, hand-ground spices, and farm-fresh dairy — no shortcuts, no compromises, ever.</p>
+      </div>
+      <div class="about-cell">
+        <span class="about-icon">👑</span>
+        <h3>Mughlai Royalty</h3>
+        <p>Rich kormas, silky gravies, and slow-cooked biryanis rooted in the imperial kitchens of Old India.</p>
+      </div>
+      <div class="about-cell">
+        <span class="about-icon">🌙</span>
+        <h3>Open Until Midnight</h3>
+        <p>Seven days a week, we welcome you until 12 AM — because great food should never have a curfew.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section">
+  <div class="counter-grid">
+    <div class="counter-cell">
+      <span class="counter-num" data-target="28">0</span>
+      <span class="counter-lbl">Years of Excellence</span>
+    </div>
+    <div class="counter-cell">
+      <span class="counter-num" data-target="2927" data-format="comma">0</span>
+      <span class="counter-lbl">Happy Reviews</span>
+    </div>
+    <div class="counter-cell">
+      <span class="counter-num" data-target="55" data-suffix="+">0</span>
+      <span class="counter-lbl">Menu Items</span>
+    </div>
+    <div class="counter-cell">
+      <span class="counter-num" data-target="18">0</span>
+      <span class="counter-lbl">Hours Open Daily</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line r"></div></div>
+      <span class="section-label">Dining Menu</span>
+      <h2 class="section-title">Our <em>Complete Menu</em></h2>
+      <p class="section-desc">From smoky starters to royal main courses — a curated journey through the finest of Mughlai and North Indian flavours.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('starters')">Starters</button>
+      <button class="tab-btn" onclick="showTab('main')">Main Course</button>
+      <button class="tab-btn" onclick="showTab('biryani')">Rice & Biryani</button>
+      <button class="tab-btn" onclick="showTab('breads')">Breads</button>
+      <button class="tab-btn" onclick="showTab('snacks')">Snacks</button>
+      <button class="tab-btn" onclick="showTab('rolls')">Rolls</button>
+      <button class="tab-btn" onclick="showTab('desserts')">Desserts</button>
+      <button class="tab-btn" onclick="showTab('sides')">Sides</button>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-category active" id="tab-starters">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Must Try</div><div class="item-name">Chicken Tikka Boneless</div></div><div class="item-price">₹350</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Malai Tikka</div></div><div class="item-price">₹290</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Chef's Pick</div><div class="item-name">Chicken Tandoori Dahi Makhan</div></div><div class="item-price">₹270</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Malai Seekh Kabab</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Reshmi Kabab Dahi Makhan</div></div><div class="item-price">₹260</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Tandoori Rasila</div></div><div class="item-price">₹270</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Afghani</div></div><div class="item-price">₹270</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Kalmi Tikka</div></div><div class="item-price">₹250</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Kalmi Kabab</div></div><div class="item-price">₹220</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Seekh Kabab Dry</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Shami Kabab</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Crispy</div></div><div class="item-price">₹200</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Roasted Chicken Tandoori</div></div><div class="item-price">₹160</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Fry</div></div><div class="item-price">₹160</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Chilli Paneer</div></div><div class="item-price">₹260</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Paneer Tikka</div></div><div class="item-price">₹250</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Fish Tikka</div></div><div class="item-price">₹300</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Fish Fry</div></div><div class="item-price">₹250</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Kalmi</div></div><div class="item-price">₹250</div></div>
+      </div>
+    </div>
+
+    <!-- MAIN COURSE -->
+    <div class="menu-category" id="tab-main">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Bestseller</div><div class="item-name">Butter Chicken Boneless</div></div><div class="item-price">₹350</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Bestseller</div><div class="item-name">Chicken Changezi Boneless</div></div><div class="item-price">₹350</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Special Chicken Kali Mirch</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Korma</div></div><div class="item-price">₹260</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Masala</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chilli Chicken</div></div><div class="item-price">₹260</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Must Try</div><div class="item-name">Mutton Paya</div></div><div class="item-price">₹260</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Kadhai Mutton</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mutton Korma</div></div><div class="item-price">₹270</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mutton Masala</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mutton Kalimirch</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mutton Stew</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Bater Korma</div></div><div class="item-price">₹270</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Shahi Paneer (Quarter)</div></div><div class="item-price">₹280</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Dal Makhani (Quarter)</div></div><div class="item-price">₹170</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Egg Curry (Quarter · 2 Eggs)</div></div><div class="item-price">₹150</div></div>
+      </div>
+    </div>
+
+    <!-- BIRYANI -->
+    <div class="menu-category" id="tab-biryani">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Bestseller</div><div class="item-name">Chicken Biryani</div></div><div class="item-price">₹240</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mutton Biryani</div></div><div class="item-price">₹350</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Veg Biryani</div></div><div class="item-price">₹240</div></div>
+      </div>
+    </div>
+
+    <!-- BREADS -->
+    <div class="menu-category" id="tab-breads">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Popular</div><div class="item-name">Butter Naan</div></div><div class="item-price">₹45</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Plain Naan</div></div><div class="item-price">₹30</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Butter Kulcha</div></div><div class="item-price">₹40</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Plain Kulcha</div></div><div class="item-price">₹30</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Butter Roti</div></div><div class="item-price">₹25</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Tandoori Roti</div></div><div class="item-price">₹20</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Rumali Roti</div></div><div class="item-price">₹15</div></div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-category" id="tab-snacks">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Strips Boneless</div></div><div class="item-price">₹220</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Chizza</div></div><div class="item-price">₹220</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Popular</div><div class="item-name">Chicken Popcorn</div></div><div class="item-price">₹250</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Spring Roll</div></div><div class="item-price">₹110</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Fish Fingers</div></div><div class="item-price">₹300</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Burger</div></div><div class="item-price">₹130</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Veg Burger (1 Piece)</div></div><div class="item-price">₹130</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">French Fries</div></div><div class="item-price">₹130</div></div>
+      </div>
+    </div>
+
+    <!-- ROLLS -->
+    <div class="menu-category" id="tab-rolls">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Popular</div><div class="item-name">Chicken Shawarma Roll</div></div><div class="item-price">₹130</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Twister Roll</div></div><div class="item-price">₹130</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Paneer Takatak Roll</div></div><div class="item-price">₹130</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Veg</div><div class="item-name">Paneer Twister Roll</div></div><div class="item-price">₹130</div></div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-category" id="tab-desserts">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-tag">Must Try</div><div class="item-name">Special Shahi Kheer</div></div><div class="item-price">₹55</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Sheermal</div></div><div class="item-price">₹70</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Badam Pista Kulfi</div></div><div class="item-price">₹55</div></div>
+      </div>
+    </div>
+
+    <!-- SIDES -->
+    <div class="menu-category" id="tab-sides">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Fresh Dahi</div></div><div class="item-price">₹60</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Egg</div></div><div class="item-price">₹20</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mayonnaise</div></div><div class="item-price">₹20</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Butter (Quarter)</div></div><div class="item-price">₹20</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials-section" id="specials">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line r"></div></div>
+      <span class="section-label">House Favourites</span>
+      <h2 class="section-title">Chef's <em>Specials</em></h2>
+      <p class="section-desc">Dishes that have made Al Karim a legend in Meerut — ordered again and again for 28 years.</p>
+    </div>
+    <div class="specials-grid">
+      <div class="special-card">
+        <div class="special-emoji">🍗</div>
+        <div class="special-body">
+          <span class="special-tag">Bestseller</span>
+          <div class="special-name">Butter Chicken Boneless</div>
+          <p class="special-desc">Tender boneless chicken simmered in a velvety, buttery tomato gravy with cream and aromatic spices — a timeless classic.</p>
+          <div class="special-footer"><span class="special-price">₹350</span></div>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-emoji">🫕</div>
+        <div class="special-body">
+          <span class="special-tag">Must Try</span>
+          <div class="special-name">Mutton Paya</div>
+          <p class="special-desc">Slow-cooked trotters in a deeply spiced broth, a signature Mughlai preparation that takes hours to perfect.</p>
+          <div class="special-footer"><span class="special-price">₹260</span></div>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-emoji">🍢</div>
+        <div class="special-body">
+          <span class="special-tag">Chef's Pick</span>
+          <div class="special-name">Chicken Malai Seekh Kabab</div>
+          <p class="special-desc">Minced chicken blended with cream, cashews, and fragrant spices, skewered and cooked to golden perfection in our tandoor.</p>
+          <div class="special-footer"><span class="special-price">₹280</span></div>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-emoji">🍚</div>
+        <div class="special-body">
+          <span class="special-tag">Crowd Favourite</span>
+          <div class="special-name">Mutton Biryani</div>
+          <p class="special-desc">Long-grain Basmati layered with slow-cooked mutton, saffron, and whole spices, sealed and dum-cooked to perfection.</p>
+          <div class="special-footer"><span class="special-price">₹350</span></div>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-emoji">🥛</div>
+        <div class="special-body">
+          <span class="special-tag">Royal Dessert</span>
+          <div class="special-name">Special Shahi Kheer</div>
+          <p class="special-desc">Rice slow-cooked in full-cream milk with cardamom, saffron threads, and garnished with dry fruits — fit for a king.</p>
+          <div class="special-footer"><span class="special-price">₹55</span></div>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-emoji">🧆</div>
+        <div class="special-body">
+          <span class="special-tag">Veg Special</span>
+          <div class="special-name">Shahi Paneer</div>
+          <p class="special-desc">Fresh cottage cheese in a rich, golden cashew-cream gravy with whole spices — indulgent, royal, and unforgettable.</p>
+          <div class="special-footer"><span class="special-price">₹280</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-section" id="visit">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line r"></div></div>
+      <span class="section-label">Plan Your Visit</span>
+      <h2 class="section-title">Come <em>Find Us</em></h2>
+      <p class="section-desc">We are open every day — for a quick lunch, a family dinner, or a late-night feast. Always welcoming, always flavourful.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <span class="visit-icon">📍</span>
+        <h4>Location</h4>
+        <p>Near Ghanta Ghar, Railway Road<br>Main Road, Ghantaghar<br>Meerut — 250002<br>Uttar Pradesh</p>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">🕐</span>
+        <h4>Hours</h4>
+        <p>Open Daily<br>Morning till Midnight<br><strong style="color:var(--gold)">Open until 12:00 AM</strong></p>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">📞</span>
+        <h4>Contact</h4>
+        <p>
+          <a href="tel:07947129302">079 4712 9302</a><br>
+          Call or WhatsApp<br>Online Orders Available
+        </p>
+      </div>
+      <div class="visit-card">
+        <span class="visit-icon">💰</span>
+        <h4>Pricing</h4>
+        <p>₹450 for two<br>Affordable luxury<br>No hidden charges</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-inner map-section" style="padding-bottom:0; margin-top:0;">
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3497.2!2d77.7065!3d29.0092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390c65399b9b0d0d%3A0x5d1e2b9b6b6b6b6b!2sGhanta%20Ghar%2C%20Meerut!5e0!3m2!1sen!2sin!4v1"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AL KARIM</div>
+  <div class="footer-sub">Restaurant · Est. 1996 · Meerut</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#specials">Specials</a>
+    <a href="#visit">Visit</a>
+    <a href="tel:07947129302">Call Us</a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-bottom">Near Ghanta Ghar, Railway Road, Meerut — 250002 · Open Until 12:00 AM Daily</p>
+  <p class="footer-bottom" style="margin-top:8px;">© 2025 Al Karim Restaurant. All Rights Reserved.</p>
+</footer>
+
+<script>
+/* CUSTOM CURSOR */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.transform = `translate(${mx-5}px,${my-5}px)`;
+});
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.tab-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width='52px'; ring.style.height='52px'; });
+  el.addEventListener('mouseleave', () => { ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+/* NAVBAR SCROLL */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* MENU TABS */
+function showTab(id) {
+  document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+/* COUNTERS */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const fmt = el.dataset.format;
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(eased * target);
+    el.textContent = (fmt === 'comma' ? val.toLocaleString() : val) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObs.observe(el));
+
+/* SCROLL REVEAL */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.about-cell, .special-card, .visit-card, .menu-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  revealObs.observe(el);
+});
+</script>
+</body>
+</html>
